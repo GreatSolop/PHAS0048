@@ -132,9 +132,7 @@ Matching and feature settings can be changed without rebuilding the LUT. Rebuild
 ```python
 from magnetic_tweezer_tracking import MatchSettings, ProfileSettings, build_lut, track_video
 
-lut = build_lut(
-    "bead_lut.avi", "bead_lut.xlsx", step_nm=10, settings=ProfileSettings()
-)
+lut = build_lut("bead_lut.avi", "bead_lut.xlsx", step_nm=10, settings=ProfileSettings())
 lut.save("bead_lut.npz")
 
 result = track_video("bead.avi", lut, MatchSettings())
