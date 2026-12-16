@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "Magnetic Tweezer Tracking"
+type: software
+authors:
+  - family-names: Maggiore
+    given-names: Alessandro Lihao
+version: 0.1.0
+repository-code: "https://github.com/AlessandroMaggiore/Magnetic_Tweezer_Tracking"
+abstract: >-
+  LUT-based three-dimensional bead tracking for brightfield magnetic-tweezers
+  ROI videos, developed in the PHAS0048 Physics BSc project "Design of
+  particle-tracking algorithms for magnetic tweezers single-molecule
+  experiments".
+keywords:
+  - magnetic tweezers
+  - particle tracking
+  - single-molecule biophysics
+  - look-up table

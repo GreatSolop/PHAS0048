@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "magnetic-tweezer-tracking"
+dynamic = ["version"]
+description = "LUT-based 3D bead tracking for brightfield magnetic-tweezers ROI videos"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Alessandro Lihao Maggiore" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+# Lower bounds are the oldest versions the test suite was run against (Python 3.11.5
+# with numpy 1.26.4, opencv-python-headless 4.8.1.78, pandas 2.1.4, openpyxl 3.1.2).
+dependencies = [
+    "numpy>=1.26",
+    "opencv-python-headless>=4.8",
+    "pandas>=2.1",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+# Ruff is pinned because its lint rules and formatting change between releases.
+dev = ["pytest", "ruff==0.17.7"]
+
+[project.scripts]
+magnetic-tweezer-track = "magnetic_tweezer_tracking.cli:main"
+
+[project.urls]
+Repository = "https://github.com/AlessandroMaggiore/Magnetic_Tweezer_Tracking"
+
+[tool.setuptools.dynamic]
+version = { attr = "magnetic_tweezer_tracking.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "legacy: compares against the archived reference implementation in legacy_code/",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["legacy_code"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # allow µ, ±, × and similar characters in text

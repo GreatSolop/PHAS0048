@@ -1,0 +1,4 @@
+# Include the test suite in the source distribution (the legacy regression
+# tests skip themselves when legacy_code/ is absent).
+graft tests
+global-exclude *.py[cod]
